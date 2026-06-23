@@ -1,0 +1,10 @@
+# Offline ML pipeline dependencies (dataset/, preprocessing/, models/,
+# training/, evaluation/). For the web app's own dependencies, see
+# webapp/backend/requirements.txt instead.
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+scipy>=1.11
+matplotlib>=3.8
+seaborn>=0.13
+pillow>=10.0

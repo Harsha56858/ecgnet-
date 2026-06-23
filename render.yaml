@@ -1,0 +1,28 @@
+# Deploy the Flask API on Render (free tier).
+# 1. Push this repo to GitHub
+# 2. Render → New → Blueprint → connect repo
+# 3. Copy the service URL → Netlify env NETLIFY_BACKEND_URL
+
+services:
+  - type: web
+    name: ecg-arrhythmia-api
+    runtime: python
+    rootDir: webapp/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT "app.main:create_app()"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: ALLOW_NETLIFY_CORS
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
